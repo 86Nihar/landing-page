@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amvidis India — Empowering Growth, Digitally</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<!-- Three.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<!-- GSAP for scroll animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+/* ================================================
+   RESET & ROOT
+================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #02020a;
+  --bg2: #07071a;
+  --surface: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.08);
+  --border-glow: rgba(99,102,241,0.4);
+  --white: #f0f0ff;
+  --muted: rgba(200,200,230,0.45);
+  --accent: #6366f1;
+  --accent2: #06b6d4;
+  --accent3: #a855f7;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #06b6d4 100%);
+  --gradient-text: linear-gradient(135deg, #fff 0%, #a5b4fc 40%, #67e8f9 100%);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Cabinet Grotesk', sans-serif;
+  --transition: cubic-bezier(0.23, 1, 0.32, 1);
+  --nav-bg: rgba(2,2,10,0.7);
+  --nav-scrolled: rgba(2,2,10,0.92);
+  --shadow-card: rgba(0,0,0,0.3);
+}
+
+/* ===== LIGHT / DAY MODE ===== */
+html.day {
+  --bg: #f4f4ff;
+  --bg2: #eaeaf8;
+  --surface: rgba(99,102,241,0.06);
+  --border: rgba(99,102,241,0.14);
+  --border-glow: rgba(99,102,241,0.35);
+  --white: #1a1a3a;
+  --muted: rgba(60,60,100,0.6);
+  --accent: #5254cc;
+  --accent2: #0891b2;
+  --accent3: #9333ea;
+  --gold: #d97706;
+  --green: #059669;
+  --gradient: linear-gradient(135deg, #5254cc 0%, #9333ea 50%, #0891b2 100%);
+  --gradient-text: linear-gradient(135deg, #1a1a3a 0%, #5254cc 50%, #0891b2 100%);
+  --nav-bg: rgba(244,244,255,0.75);
+  --nav-scrolled: rgba(244,244,255,0.95);
+  --shadow-card: rgba(99,102,241,0.12);
+}
+
+/* Smooth theme transition on everything */
+*, *::before, *::after {
+  transition-property: background, background-color, border-color, color, box-shadow;
+  transition-duration: 0.45s;
+  transition-timing-function: cubic-bezier(0.23,1,0.32,1);
+}
+/* But keep animation transitions fast */
+.btn-grad, .btn-outline, .nav-cta, .service-tile, .feat-card,
+.course-card, .trust-card, .location-item, .service-tag,
+.course-cta, .contact-method, .footer-socials a, .nav-links a {
+  transition-property: background, background-color, border-color, color,
+                        box-shadow, transform, opacity;
+}
+
+/* Day mode specific overrides */
+html.day body { color: var(--white); }
+html.day nav { background: var(--nav-bg); border-bottom-color: var(--border); }
+html.day nav.scrolled { background: var(--nav-scrolled); }
+html.day .marquee-section { background: rgba(99,102,241,0.04); }
+html.day .stat-card { background: #fff; box-shadow: 0 4px 20px var(--shadow-card); }
+html.day .stat-card:hover { background: rgba(99,102,241,0.06); }
+html.day .stats-inner { background: var(--border); }
+html.day .service-tile { background: #fff; }
+html.day .service-tile:hover { background: rgba(99,102,241,0.05); }
+html.day #courses { background: #eaeaf8; }
+html.day .course-card { background: #fff; box-shadow: 0 4px 20px var(--shadow-card); }
+html.day .trust-card { background: #fff; box-shadow: 0 4px 16px var(--shadow-card); }
+html.day .trust-card:hover { background: rgba(99,102,241,0.05); }
+html.day .feat-card { background: rgba(255,255,255,0.8); border-color: var(--border); }
+html.day .location-item { background: #fff; }
+html.day footer { background: #eaeaf8; }
+html.day .btn-outline { color: var(--white); border-color: rgba(99,102,241,0.3); }
+html.day .btn-outline:hover { background: rgba(99,102,241,0.08); }
+html.day .hero-title .line1,
+html.day .hero-title .line3 { color: #1a1a3a; }
+html.day ::selection { background: rgba(99,102,241,0.25); color: #1a1a3a; }
+html.day #cursor-dot { background: #0891b2; }
+html.day #cursor-circle { border-color: rgba(82,84,204,0.5); }
+html.day .scroll-cue-text { color: rgba(26,26,58,0.35); }
+html.day .nav-links a { color: rgba(26,26,58,0.6); }
+html.day .nav-links a:hover { color: #1a1a3a; }
+html.day .hero-sub { color: rgba(40,40,80,0.6); }
+html.day .reach-text p { color: rgba(40,40,80,0.6); }
+
+/* ===== THEME TOGGLE BUTTON ===== */
+#theme-toggle {
+  position: relative;
+  width: 60px; height: 30px;
+  border-radius: 30px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: none;
+  display: flex; align-items: center;
+  padding: 3px;
+  margin-left: 16px;
+  flex-shrink: 0;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+#theme-toggle-thumb {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--gradient);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  transform: translateX(0);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1),
+              background 0.4s ease !important;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(99,102,241,0.5);
+  pointer-events: none;
+}
+html.day #theme-toggle-thumb {
+  transform: translateX(28px);
+  background: linear-gradient(135deg, #f59e0b, #fbbf24) !important;
+  box-shadow: 0 2px 12px rgba(245,158,11,0.6);
+}
+#theme-toggle-bg {
+  position: absolute; inset: 0; border-radius: 30px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 7px; pointer-events: none; z-index: 0;
+  font-size: 10px; opacity: 0.5;
+}
+#theme-toggle:hover { border-color: rgba(99,102,241,0.5); }
+html.day #theme-toggle { border-color: rgba(245,158,11,0.4); }
+html.day #theme-toggle:hover { border-color: rgba(245,158,11,0.7); }
+
+/* Sun rays animation in day mode */
+@keyframes spinSlow { from{transform:translateX(28px) rotate(0deg)} to{transform:translateX(28px) rotate(360deg)} }
+html.day #theme-toggle-thumb { animation: spinSlow 8s linear infinite; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+::selection { background: rgba(99,102,241,0.4); color: #fff; }
+
+/* ================================================
+   CUSTOM CURSOR
+================================================ */
+#cursor-dot {
+  position: fixed; width: 8px; height: 8px;
+  background: var(--accent2); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: exclusion;
+}
+#cursor-circle {
+  position: fixed; width: 44px; height: 44px;
+  border: 1.5px solid rgba(99,102,241,0.6); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.08s, width 0.3s, height 0.3s, border-color 0.3s;
+}
+body:has(a:hover) #cursor-dot,
+body:has(button:hover) #cursor-dot { width: 14px; height: 14px; background: var(--accent); }
+body:has(a:hover) #cursor-circle,
+body:has(button:hover) #cursor-circle { width: 60px; height: 60px; border-color: rgba(99,102,241,0.9); }
+
+/* ================================================
+   NOISE OVERLAY
+================================================ */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+}
+
+/* ================================================
+   SCROLLBAR
+================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+/* ================================================
+   NAVIGATION
+================================================ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  padding: 18px 6%;
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px);
+  background: rgba(2,2,10,0.7);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.4s var(--transition);
+}
+nav.scrolled { padding: 12px 6%; background: rgba(2,2,10,0.92); }
+
+.nav-logo {
+  font-family: var(--font-display); font-weight: 800; font-size: 1.4rem;
+  letter-spacing: -0.5px;
+  background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-logo span { color: var(--accent2); }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.875rem; font-weight: 400; letter-spacing: 0.3px;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.25s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px; background: var(--gradient);
+  transition: width 0.3s var(--transition);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  padding: 10px 26px; border-radius: 50px;
+  background: var(--gradient); border: none;
+  color: #fff; font-family: var(--font-body); font-size: 0.875rem; font-weight: 500;
+  cursor: none; transition: all 0.3s; position: relative; overflow: hidden;
+}
+.nav-cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.nav-cta:hover::before { opacity: 1; }
+.nav-cta span { position: relative; z-index: 1; }
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(99,102,241,0.45); }
+
+/* ================================================
+   HERO SECTION
+================================================ */
+#hero {
+  position: relative; height: 100vh; min-height: 700px;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; overflow: hidden;
+}
+
+#hero-canvas {
+  position: absolute; inset: 0; z-index: 2;
+  width: 100%; height: 100%;
+}
+
+/* Radial gradient vignette */
+#hero::after {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, transparent 40%, rgba(2,2,10,0.7) 100%);
+}
+
+.hero-inner {
+  position: relative; z-index: 10;
+  max-width: 880px; padding: 0 5%;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 18px 7px 10px;
+  border-radius: 50px; border: 1px solid rgba(99,102,241,0.35);
+  background: rgba(99,102,241,0.1);
+  font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase;
+  color: #a5b4fc; margin-bottom: 2rem;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp 0.8s 0.2s var(--transition) forwards;
+}
+.hero-badge-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent2); box-shadow: 0 0 8px var(--accent2);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{box-shadow:0 0 8px var(--accent2)} 50%{box-shadow:0 0 20px var(--accent2)} }
+
+.hero-title {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(3rem, 7.5vw, 6.2rem);
+  line-height: 1.0; letter-spacing: -3px;
+  margin-bottom: 1.5rem;
+  opacity: 0; transform: translateY(30px);
+  animation: fadeUp 0.9s 0.4s var(--transition) forwards;
+}
+.hero-title .line1 { display: block; color: var(--white); }
+.hero-title .line2 {
+  display: block;
+  background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-title .line3 { display: block; color: var(--white); }
+
+.hero-sub {
+  font-size: 1.1rem; font-weight: 300; color: var(--muted); line-height: 1.8;
+  max-width: 560px; margin: 0 auto 2.5rem;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp 0.9s 0.6s var(--transition) forwards;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp 0.9s 0.8s var(--transition) forwards;
+}
+
+.btn-grad {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 15px 36px; border-radius: 50px;
+  background: var(--gradient); color: #fff;
+  font-family: var(--font-body); font-size: 0.95rem; font-weight: 500;
+  text-decoration: none; border: none; cursor: none;
+  transition: all 0.35s var(--transition); position: relative; overflow: hidden;
+}
+.btn-grad::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, #a855f7, #06b6d4);
+  opacity: 0; transition: opacity 0.35s;
+}
+.btn-grad:hover::after { opacity: 1; }
+.btn-grad:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(99,102,241,0.5); }
+.btn-grad span, .btn-grad svg { position: relative; z-index: 1; }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 36px; border-radius: 50px;
+  background: transparent; color: var(--white);
+  font-family: var(--font-body); font-size: 0.95rem; font-weight: 400;
+  text-decoration: none; border: 1px solid var(--border);
+  cursor: none; transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+.btn-outline:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.25); transform: translateY(-3px); }
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  opacity: 0; animation: fadeUp 1s 1.2s forwards;
+}
+.scroll-cue-text { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+.scroll-cue-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, rgba(99,102,241,0.7), transparent);
+  animation: scrollAnim 2.2s ease-in-out infinite;
+}
+@keyframes scrollAnim {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0.3; }
+}
+
+/* ================================================
+   MARQUEE / TICKER
+================================================ */
+.marquee-section {
+  padding: 28px 0; overflow: hidden;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  background: rgba(99,102,241,0.03);
+}
+.marquee-track { display: flex; white-space: nowrap; animation: marquee 22s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 0 40px; font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted);
+}
+.marquee-item .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ================================================
+   SECTION COMMON
+================================================ */
+section { position: relative; }
+.section-wrap { max-width: 1200px; margin: 0 auto; padding: 0 6%; }
+
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--accent2); margin-bottom: 1.2rem;
+}
+.section-eyebrow::before {
+  content: ''; width: 28px; height: 1.5px; background: var(--accent2);
+}
+
+.section-h {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: -1.5px; line-height: 1.1;
+}
+
+/* ================================================
+   STATS STRIP
+================================================ */
+#stats-strip { padding: 80px 0; }
+.stats-inner {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+}
+.stat-card {
+  background: var(--bg2); padding: 44px 32px; text-align: center;
+  transition: background 0.35s;
+}
+.stat-card:hover { background: rgba(99,102,241,0.08); }
+.stat-number {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 3.2rem; line-height: 1;
+  background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: 10px;
+}
+.stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+/* ================================================
+   SERVICES SECTION
+================================================ */
+#services { padding: 120px 0; }
+.services-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; gap: 2rem; flex-wrap: wrap; }
+.services-top .section-h { max-width: 500px; }
+.services-top p { max-width: 340px; color: var(--muted); font-size: 0.95rem; line-height: 1.8; }
+
+.services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; }
+
+.service-tile {
+  background: var(--bg2); padding: 50px 44px 44px;
+  position: relative; overflow: hidden; cursor: none;
+  transition: background 0.4s var(--transition);
+}
+.service-tile::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--gradient); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s var(--transition);
+}
+.service-tile:hover::before { transform: scaleX(1); }
+.service-tile:hover { background: rgba(99,102,241,0.07); }
+
+/* Glow blob on hover */
+.service-tile::after {
+  content: ''; position: absolute; width: 300px; height: 300px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+  transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.4s;
+  top: var(--my, 50%); left: var(--mx, 50%);
+}
+.service-tile:hover::after { opacity: 1; }
+
+.service-num { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 2px; color: rgba(99,102,241,0.5); margin-bottom: 1.5rem; }
+.service-icon-wrap {
+  width: 56px; height: 56px; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(168,85,247,0.1));
+  border: 1px solid rgba(99,102,241,0.2); display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; margin-bottom: 1.5rem; transition: transform 0.3s;
+}
+.service-tile:hover .service-icon-wrap { transform: scale(1.1) rotate(-5deg); }
+.service-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.9rem; }
+.service-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.75; margin-bottom: 2rem; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.service-tag {
+  padding: 5px 14px; border-radius: 50px; font-size: 0.72rem;
+  border: 1px solid var(--border); color: var(--muted); background: transparent;
+  transition: all 0.3s;
+}
+.service-tile:hover .service-tag { border-color: rgba(99,102,241,0.3); color: #a5b4fc; }
+
+/* ================================================
+   3D GLOBE / REACH SECTION
+================================================ */
+#reach { padding: 120px 0; overflow: hidden; background: linear-gradient(to bottom, transparent, rgba(99,102,241,0.03), transparent); }
+.reach-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; }
+#globe-wrap { position: relative; height: 520px; }
+#globe-canvas { width: 100%; height: 100%; }
+
+/* Glow under globe */
+.globe-glow {
+  position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%);
+  width: 400px; height: 120px;
+  background: radial-gradient(ellipse, rgba(99,102,241,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.reach-text .section-h { margin-bottom: 1.2rem; }
+.reach-text p { color: var(--muted); font-size: 1rem; line-height: 1.85; margin-bottom: 2.5rem; }
+.location-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 2.5rem; }
+.location-item {
+  display: flex; align-items: center; gap: 14px; padding: 14px 20px;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+  transition: all 0.3s;
+}
+.location-item:hover { border-color: rgba(99,102,241,0.35); background: rgba(99,102,241,0.07); transform: translateX(6px); }
+.loc-flag { font-size: 1.4rem; }
+.loc-name { font-weight: 500; font-size: 0.95rem; }
+.loc-type { font-size: 0.75rem; color: var(--muted); }
+.loc-dot { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 2s infinite; }
+
+/* ================================================
+   FLOATING 3D CARDS SECTION
+================================================ */
+#features3d { padding: 120px 0; }
+.features-header { text-align: center; margin-bottom: 70px; }
+.features-header .section-h { max-width: 600px; margin: 0 auto 1rem; }
+.features-header p { color: var(--muted); font-size: 1rem; }
+
+#features-canvas-wrap { position: relative; height: 420px; margin-bottom: 60px; }
+#features-canvas { width: 100%; height: 100%; }
+
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feat-card {
+  padding: 32px 28px; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--surface);
+  backdrop-filter: blur(20px); position: relative; overflow: hidden;
+  transition: all 0.4s var(--transition); cursor: none;
+}
+.feat-card::before {
+  content: ''; position: absolute; inset: -1px; border-radius: 20px;
+  background: var(--gradient); opacity: 0; z-index: -1;
+  transition: opacity 0.4s;
+}
+.feat-card:hover { transform: translateY(-8px); border-color: transparent; box-shadow: 0 30px 60px rgba(99,102,241,0.2); }
+.feat-card:hover::before { opacity: 0.5; }
+.feat-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.feat-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; }
+.feat-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+/* ================================================
+   COURSES SECTION
+================================================ */
+#courses { padding: 120px 0; background: var(--bg2); }
+.courses-header { text-align: center; margin-bottom: 60px; }
+.courses-header .section-h { max-width: 600px; margin: 0 auto; }
+
+.courses-scroll { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.course-card {
+  position: relative; padding: 40px 32px 32px;
+  border-radius: 24px; overflow: hidden;
+  border: 1px solid var(--border); background: var(--bg);
+  transition: all 0.45s var(--transition); cursor: none;
+}
+.course-card:hover { transform: translateY(-10px); box-shadow: 0 40px 80px rgba(0,0,0,0.4); }
+
+/* Top color band */
+.course-band {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.course-band.ai { background: linear-gradient(90deg, #6366f1, #a855f7); }
+.course-band.ds { background: linear-gradient(90deg, #06b6d4, #3b82f6); }
+.course-band.biz { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+
+/* Background glow */
+.course-bg-glow {
+  position: absolute; top: -60px; right: -60px; width: 200px; height: 200px;
+  border-radius: 50%; pointer-events: none; opacity: 0.07;
+  transition: opacity 0.4s;
+}
+.course-card:hover .course-bg-glow { opacity: 0.14; }
+.ai .course-bg-glow { background: radial-gradient(circle, #6366f1, transparent); }
+.ds .course-bg-glow { background: radial-gradient(circle, #06b6d4, transparent); }
+.biz .course-bg-glow { background: radial-gradient(circle, #f59e0b, transparent); }
+
+.course-level-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 50px;
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+.ai .course-level-badge { background: rgba(99,102,241,0.15); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
+.ds .course-level-badge { background: rgba(6,182,212,0.12); color: #67e8f9; border: 1px solid rgba(6,182,212,0.3); }
+.biz .course-level-badge { background: rgba(245,158,11,0.12); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+
+.course-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.8rem; line-height: 1.2; }
+.course-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.8rem; }
+
+.course-features { margin-bottom: 2rem; }
+.course-feature {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.82rem; color: rgba(200,200,230,0.65); padding: 5px 0;
+}
+.course-feature::before { content: '✓'; color: var(--green); font-size: 0.8rem; }
+
+.course-cta {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.85rem; font-weight: 500; color: var(--white);
+  text-decoration: none; padding: 12px 22px; border-radius: 50px;
+  border: 1px solid var(--border); background: transparent;
+  transition: all 0.3s; width: fit-content;
+}
+.course-cta:hover { background: var(--gradient); border-color: transparent; transform: translateX(4px); }
+
+/* ================================================
+   TESTIMONIAL / TRUST SECTION
+================================================ */
+#trust { padding: 120px 0; }
+.trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.trust-card {
+  padding: 36px 32px; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--surface);
+  transition: all 0.4s;
+}
+.trust-card:hover { border-color: rgba(99,102,241,0.35); background: rgba(99,102,241,0.06); transform: translateY(-4px); }
+.trust-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 3px; }
+.trust-quote { font-size: 0.95rem; color: rgba(200,200,230,0.7); line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; }
+.trust-author { display: flex; align-items: center; gap: 12px; }
+.trust-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--gradient); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+}
+.trust-name { font-weight: 600; font-size: 0.875rem; }
+.trust-role { font-size: 0.75rem; color: var(--muted); }
+
+/* ================================================
+   CTA / CONTACT SECTION
+================================================ */
+#contact-cta { padding: 140px 0; text-align: center; position: relative; overflow: hidden; }
+#cta-canvas { position: absolute; inset: 0; z-index: 1; }
+
+.cta-inner { position: relative; z-index: 5; }
+.cta-pre { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent2); margin-bottom: 1.5rem; display: block; }
+.cta-h {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -2px; line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+.cta-h span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.cta-sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 3rem; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+
+.contact-methods { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 3rem; }
+.contact-method {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 28px; border-radius: 50px; text-decoration: none;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--white); font-size: 0.875rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.35s var(--transition);
+}
+.contact-method:hover { border-color: rgba(99,102,241,0.5); background: rgba(99,102,241,0.12); transform: translateY(-4px); }
+.contact-method .icon { font-size: 1.1rem; }
+
+/* ================================================
+   FOOTER
+================================================ */
+footer {
+  padding: 40px 6%; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  background: var(--bg2);
+}
+footer p { font-size: 0.8rem; color: var(--muted); }
+.footer-socials { display: flex; gap: 18px; }
+.footer-socials a {
+  font-size: 0.8rem; color: var(--muted); text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-socials a:hover { color: var(--white); }
+
+/* ================================================
+   ANIMATIONS
+================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gsap-fade { opacity: 0; }
+
+/* ================================================
+   RESPONSIVE
+================================================ */
+@media (max-width: 900px) {
+  .stats-inner { grid-template-columns: repeat(2,1fr); }
+  .services-grid { grid-template-columns: 1fr; }
+  .reach-grid { grid-template-columns: 1fr; }
+  #globe-wrap { height: 350px; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .courses-scroll { grid-template-columns: 1fr; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .services-top { flex-direction: column; }
+}
+@media (max-width: 600px) {
+  .features-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-circle"></div>
+
+<!-- ======================== NAVBAR ======================== -->
+<nav id="navbar">
+  <div class="nav-logo">Amvidis<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reach">Global</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#contact-cta">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button id="theme-toggle" aria-label="Toggle day/night mode" title="Toggle Day / Night">
+      <div id="theme-toggle-bg"><span>🌙</span><span>☀️</span></div>
+      <div id="theme-toggle-thumb">🌙</div>
+    </button>
+    <button class="nav-cta" onclick="document.getElementById('contact-cta').scrollIntoView({behavior:'smooth'})">
+      <span>Start a Project</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ======================== HERO ======================== -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Digital Innovation Studio · Est. 2024
+    </div>
+    <h1 class="hero-title">
+      <span class="line1">Empowering Growth,</span>
+      <span class="line2">Digitally.</span>
+    </h1>
+    <p class="hero-sub">
+      We build world-class websites, mobile apps &amp; digital strategies that transform businesses — from Bhubaneswar to the world.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-grad">
+        <span>Explore Services</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#contact-cta" class="btn-outline">Let's Talk</a>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span class="scroll-cue-text">Scroll</span>
+    <div class="scroll-cue-line"></div>
+  </div>
+</section>
+
+<!-- ======================== MARQUEE ======================== -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item"><span class="dot"></span>Website Development</span>
+    <span class="marquee-item"><span class="dot"></span>Mobile App Development</span>
+    <span class="marquee-item"><span class="dot"></span>Digital Marketing</span>
+    <span class="marquee-item"><span class="dot"></span>Business Scouting</span>
+    <span class="marquee-item"><span class="dot"></span>AI &amp; Data Science</span>
+    <span class="marquee-item"><span class="dot"></span>Brand Development</span>
+    <span class="marquee-item"><span class="dot"></span>UI/UX Design</span>
+    <span class="marquee-item"><span class="dot"></span>E-Commerce</span>
+    <span class="marquee-item"><span class="dot"></span>Website Development</span>
+    <span class="marquee-item"><span class="dot"></span>Mobile App Development</span>
+    <span class="marquee-item"><span class="dot"></span>Digital Marketing</span>
+    <span class="marquee-item"><span class="dot"></span>Business Scouting</span>
+    <span class="marquee-item"><span class="dot"></span>AI &amp; Data Science</span>
+    <span class="marquee-item"><span class="dot"></span>Brand Development</span>
+    <span class="marquee-item"><span class="dot"></span>UI/UX Design</span>
+    <span class="marquee-item"><span class="dot"></span>E-Commerce</span>
+  </div>
+</div>
+
+<!-- ======================== STATS ======================== -->
+<section id="stats-strip">
+  <div class="section-wrap">
+    <div class="stats-inner">
+      <div class="stat-card gsap-fade">
+        <div class="stat-number" data-target="15" data-suffix="+">0</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat-card gsap-fade">
+        <div class="stat-number" data-target="3" data-suffix="">3</div>
+        <div class="stat-label">Countries Served</div>
+      </div>
+      <div class="stat-card gsap-fade">
+        <div class="stat-number" style="-webkit-text-fill-color:initial;background:none;font-size:2.6rem">🏆</div>
+        <div class="stat-label">Emerging Startup Award</div>
+      </div>
+      <div class="stat-card gsap-fade">
+        <div class="stat-number" data-target="100" data-suffix="%">0</div>
+        <div class="stat-label">Client-Centric Focus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SERVICES ======================== -->
+<section id="services">
+  <div class="section-wrap">
+    <div class="services-top">
+      <div>
+        <p class="section-eyebrow gsap-fade">What We Do</p>
+        <h2 class="section-h gsap-fade">Services designed to<br>boost your presence</h2>
+      </div>
+      <p class="gsap-fade">We craft digital solutions that grow with your business — every service is built with precision and purpose.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-tile gsap-fade" id="st1">
+        <div class="service-num">01</div>
+        <div class="service-icon-wrap">🌐</div>
+        <div class="service-name">Website Development</div>
+        <p class="service-desc">Lightning-fast, visually stunning websites engineered for conversions. From landing pages to full-stack web apps.</p>
+        <div class="service-tags">
+          <span class="service-tag">React</span><span class="service-tag">WordPress</span>
+          <span class="service-tag">E-Commerce</span><span class="service-tag">SEO Ready</span>
+        </div>
+      </div>
+      <div class="service-tile gsap-fade" id="st2">
+        <div class="service-num">02</div>
+        <div class="service-icon-wrap">📱</div>
+        <div class="service-name">App Development</div>
+        <p class="service-desc">Native &amp; cross-platform mobile apps with seamless UX. iOS, Android &amp; Progressive Web Apps that users love.</p>
+        <div class="service-tags">
+          <span class="service-tag">iOS</span><span class="service-tag">Android</span>
+          <span class="service-tag">React Native</span><span class="service-tag">PWA</span>
+        </div>
+      </div>
+      <div class="service-tile gsap-fade" id="st3">
+        <div class="service-num">03</div>
+        <div class="service-icon-wrap">📈</div>
+        <div class="service-name">Digital Marketing</div>
+        <p class="service-desc">Data-driven campaigns that generate real ROI. SEO, social media, paid ads &amp; content strategies that convert.</p>
+        <div class="service-tags">
+          <span class="service-tag">SEO</span><span class="service-tag">Google Ads</span>
+          <span class="service-tag">Social Media</span><span class="service-tag">Analytics</span>
+        </div>
+      </div>
+      <div class="service-tile gsap-fade" id="st4">
+        <div class="service-num">04</div>
+        <div class="service-icon-wrap">🤝</div>
+        <div class="service-name">Business Scouting &amp; Tendering</div>
+        <p class="service-desc">Identify opportunities, prepare winning tenders &amp; connect your business with the right contracts internationally.</p>
+        <div class="service-tags">
+          <span class="service-tag">Tender Prep</span><span class="service-tag">Market Research</span>
+          <span class="service-tag">B2B Leads</span><span class="service-tag">Consulting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== GLOBAL REACH / GLOBE ======================== -->
+<section id="reach">
+  <div class="section-wrap">
+    <div class="reach-grid">
+      <div id="globe-wrap">
+        <canvas id="globe-canvas"></canvas>
+        <div class="globe-glow"></div>
+      </div>
+      <div class="reach-text">
+        <p class="section-eyebrow gsap-fade">Our Reach</p>
+        <h2 class="section-h gsap-fade">Growing Beyond<br>Boundaries</h2>
+        <p class="gsap-fade">A recognized emerging startup delivering impactful digital projects across India and international markets — projects spanning three continents.</p>
+        <div class="location-list">
+          <div class="location-item gsap-fade">
+            <span class="loc-flag">🇮🇳</span>
+            <div><div class="loc-name">India</div><div class="loc-type">HQ · Bhubaneswar, Odisha</div></div>
+            <span class="loc-dot"></span>
+          </div>
+          <div class="location-item gsap-fade">
+            <span class="loc-flag">🇸🇦</span>
+            <div><div class="loc-name">Saudi Arabia</div><div class="loc-type">Active Projects</div></div>
+            <span class="loc-dot"></span>
+          </div>
+          <div class="location-item gsap-fade">
+            <span class="loc-flag">🇺🇸</span>
+            <div><div class="loc-name">United States</div><div class="loc-type">Client Projects</div></div>
+            <span class="loc-dot"></span>
+          </div>
+        </div>
+        <a href="#contact-cta" class="btn-grad gsap-fade" style="width:fit-content">
+          <span>Work With Us</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 3D FEATURES ======================== -->
+<section id="features3d">
+  <div class="section-wrap">
+    <div class="features-header">
+      <p class="section-eyebrow gsap-fade" style="justify-content:center">Why Choose Us</p>
+      <h2 class="section-h gsap-fade">Built Different</h2>
+      <p class="gsap-fade" style="color:var(--muted);margin-top:0.5rem">Every engagement is crafted with care, precision, and innovation.</p>
+    </div>
+    <div id="features-canvas-wrap">
+      <canvas id="features-canvas"></canvas>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card gsap-fade">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">Lightning Performance</div>
+        <p class="feat-desc">Every product we build scores 90+ on Google Lighthouse. Speed is not optional — it's our baseline.</p>
+      </div>
+      <div class="feat-card gsap-fade">
+        <div class="feat-icon">🎨</div>
+        <div class="feat-title">Apple-Level Design</div>
+        <p class="feat-desc">Pixel-perfect interfaces that marry aesthetics with function — design that makes people stop and stare.</p>
+      </div>
+      <div class="feat-card gsap-fade">
+        <div class="feat-icon">🌍</div>
+        <div class="feat-title">Global Standards</div>
+        <p class="feat-desc">International-grade projects with local expertise. We've delivered across three countries.</p>
+      </div>
+      <div class="feat-card gsap-fade">
+        <div class="feat-icon">🛡️</div>
+        <div class="feat-title">Secure by Default</div>
+        <p class="feat-desc">SSL, GDPR compliance, security audits baked into every project. Your data and your users are protected.</p>
+      </div>
+      <div class="feat-card gsap-fade">
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">Data-Driven Results</div>
+        <p class="feat-desc">We track, measure, and optimize. Every campaign and product is backed by real performance data.</p>
+      </div>
+      <div class="feat-card gsap-fade">
+        <div class="feat-icon">🤖</div>
+        <div class="feat-title">AI-Powered Edge</div>
+        <p class="feat-desc">We integrate cutting-edge AI into your products — chatbots, automation, predictive analytics and more.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== COURSES ======================== -->
+<section id="courses">
+  <div class="section-wrap">
+    <div class="courses-header">
+      <p class="section-eyebrow gsap-fade" style="justify-content:center">Learn With Us</p>
+      <h2 class="section-h gsap-fade" style="text-align:center">Master Tomorrow's Skills</h2>
+    </div>
+    <div class="courses-scroll">
+      <!-- AI Mastery -->
+      <div class="course-card ai gsap-fade">
+        <div class="course-band ai"></div>
+        <div class="course-bg-glow"></div>
+        <span class="course-level-badge">Advance &amp; Premium</span>
+        <h3 class="course-name">AI Mastery</h3>
+        <p class="course-desc">From ML foundations to deploying production AI systems. Master generative AI, LLMs and real-world automation.</p>
+        <div class="course-features">
+          <div class="course-feature">Machine Learning &amp; Deep Learning</div>
+          <div class="course-feature">Generative AI &amp; LLM Integration</div>
+          <div class="course-feature">Python, TensorFlow, PyTorch</div>
+          <div class="course-feature">Real Project Deployments</div>
+        </div>
+        <a href="https://amvidis.in/courses/" class="course-cta">Enroll Now →</a>
+      </div>
+      <!-- Data Science -->
+      <div class="course-card ds gsap-fade">
+        <div class="course-band ds"></div>
+        <div class="course-bg-glow"></div>
+        <span class="course-level-badge">Advance &amp; Premium</span>
+        <h3 class="course-name">Data Science</h3>
+        <p class="course-desc">Harness the power of data — analytics, visualization, Python and predictive modeling from scratch to production.</p>
+        <div class="course-features">
+          <div class="course-feature">Statistics &amp; Probability</div>
+          <div class="course-feature">Pandas, NumPy, Scikit-learn</div>
+          <div class="course-feature">Data Visualization &amp; Dashboards</div>
+          <div class="course-feature">Business Intelligence</div>
+        </div>
+        <a href="https://amvidis.in/courses/" class="course-cta">Enroll Now →</a>
+      </div>
+      <!-- Brand Development -->
+      <div class="course-card biz gsap-fade">
+        <div class="course-band biz"></div>
+        <div class="course-bg-glow"></div>
+        <span class="course-level-badge">Beginner &amp; Pro</span>
+        <h3 class="course-name">Brand Development</h3>
+        <p class="course-desc">Build a magnetic brand identity — strategy, design, positioning and storytelling for the modern digital age.</p>
+        <div class="course-features">
+          <div class="course-feature">Brand Strategy &amp; Positioning</div>
+          <div class="course-feature">Visual Identity Design</div>
+          <div class="course-feature">Content &amp; Social Media</div>
+          <div class="course-feature">Freelancing &amp; Growth</div>
+        </div>
+        <a href="https://amvidis.in/courses/" class="course-cta">Enroll Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== TRUST ======================== -->
+<section id="trust">
+  <div class="section-wrap">
+    <div style="text-align:center;margin-bottom:60px">
+      <p class="section-eyebrow gsap-fade" style="justify-content:center">What Clients Say</p>
+      <h2 class="section-h gsap-fade">Trusted by Builders &amp; Brands</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card gsap-fade">
+        <div class="trust-stars">★★★★★</div>
+        <p class="trust-quote">"Amvidis transformed our digital presence completely. The website they built for us in Saudi Arabia exceeded all expectations — stunning design and blazing speed."</p>
+        <div class="trust-author">
+          <div class="trust-avatar" style="background:linear-gradient(135deg,#6366f1,#a855f7)">MK</div>
+          <div><div class="trust-name">Mohammed K.</div><div class="trust-role">CEO, Riyadh Tech Co.</div></div>
+        </div>
+      </div>
+      <div class="trust-card gsap-fade">
+        <div class="trust-stars">★★★★★</div>
+        <p class="trust-quote">"The AI Mastery course is genuinely world-class. The team at Amvidis made complex concepts accessible. I landed my first ML job within 3 months."</p>
+        <div class="trust-author">
+          <div class="trust-avatar" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)">PS</div>
+          <div><div class="trust-name">Priya S.</div><div class="trust-role">ML Engineer, Bangalore</div></div>
+        </div>
+      </div>
+      <div class="trust-card gsap-fade">
+        <div class="trust-stars">★★★★★</div>
+        <p class="trust-quote">"Their business scouting service helped us win two government tenders worth ₹40 lakh. Incredibly professional team with real-world execution skills."</p>
+        <div class="trust-author">
+          <div class="trust-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">RD</div>
+          <div><div class="trust-name">Rajesh D.</div><div class="trust-role">Director, Odisha Infrastructure</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== CTA ======================== -->
+<section id="contact-cta">
+  <canvas id="cta-canvas"></canvas>
+  <div class="section-wrap">
+    <div class="cta-inner">
+      <span class="cta-pre gsap-fade">Ready when you are</span>
+      <h2 class="cta-h gsap-fade">Let's Build Something<br><span>Extraordinary</span></h2>
+      <p class="cta-sub gsap-fade">Whether you want to launch a product, learn a skill, or grow your business — we have the right solution for you.</p>
+      <div class="hero-actions gsap-fade" style="justify-content:center">
+        <a href="mailto:teamamvidis@amvidis.in" class="btn-grad"><span>Email Us</span></a>
+        <a href="https://wa.me/917735915541" class="btn-outline">WhatsApp Us</a>
+      </div>
+      <div class="contact-methods gsap-fade">
+        <a href="mailto:teamamvidis@amvidis.in" class="contact-method"><span class="icon">📧</span> teamamvidis@amvidis.in</a>
+        <a href="tel:+917735915541" class="contact-method"><span class="icon">📞</span> +91 7735915541</a>
+        <a href="https://www.linkedin.com/company/amvidis/" target="_blank" class="contact-method"><span class="icon">💼</span> LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FOOTER ======================== -->
+<footer>
+  <div class="nav-logo">Amvidis<span>.</span></div>
+  <p>© 2026 Amvidis India. All rights reserved. Empowering Growth, Digitally.</p>
+  <div class="footer-socials">
+    <a href="https://www.instagram.com/amvidis.in" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/people/Amvidis/61572843962836/" target="_blank">Facebook</a>
+    <a href="https://www.linkedin.com/company/amvidis/" target="_blank">LinkedIn</a>
+    <a href="https://api.whatsapp.com/send?phone=7735915541" target="_blank">WhatsApp</a>
+  </div>
+</footer>
+
+<!-- ================================================
+     JAVASCRIPT — All 3D + Animations
+================================================ -->
+<script>
+/* =============================
+   CUSTOM CURSOR
+============================= */
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-circle');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  dot.style.left = mouseX + 'px'; dot.style.top = mouseY + 'px';
+});
+(function animRing() {
+  ringX += (mouseX - ringX) * 0.1;
+  ringY += (mouseY - ringY) * 0.1;
+  ring.style.left = ringX + 'px'; ring.style.top = ringY + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+/* =============================
+   NAV SCROLL EFFECT
+============================= */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* =============================
+   DAY / NIGHT THEME TOGGLE
+============================= */
+(function initTheme() {
+  const html = document.documentElement;
+  const btn  = document.getElementById('theme-toggle');
+  const thumb = document.getElementById('theme-toggle-thumb');
+
+  // Read saved preference or default to night
+  const saved = localStorage.getItem('amvidis-theme') || 'night';
+  if (saved === 'day') applyDay(false);
+
+  btn.addEventListener('click', () => {
+    if (html.classList.contains('day')) applyNight(true);
+    else applyDay(true);
+  });
+
+  function applyDay(save) {
+    html.classList.add('day');
+    thumb.textContent = '☀️';
+    btn.setAttribute('title', 'Switch to Night Mode');
+    if (save) localStorage.setItem('amvidis-theme', 'day');
+    // Flash overlay for cinematic transition
+    flash('#fffbe6', 0.18);
+  }
+
+  function applyNight(save) {
+    html.classList.remove('day');
+    thumb.textContent = '🌙';
+    btn.setAttribute('title', 'Switch to Day Mode');
+    if (save) localStorage.setItem('amvidis-theme', 'night');
+    flash('#0a0a2a', 0.22);
+  }
+
+  function flash(color, opacity) {
+    const overlay = document.createElement('div');
+    overlay.style.cssText = `
+      position:fixed;inset:0;z-index:9000;pointer-events:none;
+      background:${color};opacity:${opacity};
+      animation:themeFlash 0.5s ease forwards;
+    `;
+    if (!document.getElementById('theme-flash-style')) {
+      const s = document.createElement('style');
+      s.id = 'theme-flash-style';
+      s.textContent = '@keyframes themeFlash{0%{opacity:' + opacity + '}100%{opacity:0}}';
+      document.head.appendChild(s);
+    }
+    document.body.appendChild(overlay);
+    setTimeout(() => overlay.remove(), 520);
+  }
+})();
+
+/* =============================
+   SERVICE TILE MOUSE GLOW
+============================= */
+document.querySelectorAll('.service-tile').forEach(tile => {
+  tile.addEventListener('mousemove', e => {
+    const r = tile.getBoundingClientRect();
+    tile.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    tile.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+/* =============================
+   3D HERO — Particle Nebula + DNA Helix
+============================= */
+(function initHero() {
+  if (!window.THREE) return;
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.set(0, 0, 6);
+
+  // PARTICLE SYSTEM — 4000 particles in nebula shape
+  const N = 4000;
+  const pos = new Float32Array(N * 3);
+  const col = new Float32Array(N * 3);
+  const sizes = new Float32Array(N);
+
+  for (let i = 0; i < N; i++) {
+    const r = 8 + Math.random() * 4;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    pos[i*3]   = r * Math.sin(phi) * Math.cos(theta) * (0.5 + Math.random() * 0.5);
+    pos[i*3+1] = r * Math.sin(phi) * Math.sin(theta) * 0.4;
+    pos[i*3+2] = r * Math.cos(phi);
+    const t = Math.random();
+    if (t < 0.33) { col[i*3]=0.392; col[i*3+1]=0.400; col[i*3+2]=0.945; } // indigo
+    else if (t < 0.66) { col[i*3]=0.659; col[i*3+1]=0.333; col[i*3+2]=0.969; } // purple
+    else { col[i*3]=0.024; col[i*3+1]=0.714; col[i*3+2]=0.831; } // cyan
+    sizes[i] = 0.015 + Math.random() * 0.04;
+  }
+
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const pMat = new THREE.PointsMaterial({ size: 0.035, vertexColors: true, transparent: true, opacity: 0.75, sizeAttenuation: true });
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
+
+  // DNA DOUBLE HELIX
+  const helixGroup = new THREE.Group();
+  scene.add(helixGroup);
+  const helixMat1 = new THREE.MeshBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.85 });
+  const helixMat2 = new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.85 });
+  const connMat   = new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.4 });
+  const steps = 80;
+
+  for (let i = 0; i < steps; i++) {
+    const t = (i / steps) * Math.PI * 6 - Math.PI * 3;
+    const y = (i / steps) * 6 - 3;
+    const r = 0.9;
+    // Strand 1
+    const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), helixMat1);
+    s1.position.set(Math.cos(t) * r, y, Math.sin(t) * r);
+    helixGroup.add(s1);
+    // Strand 2 (offset by PI)
+    const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), helixMat2);
+    s2.position.set(Math.cos(t + Math.PI) * r, y, Math.sin(t + Math.PI) * r);
+    helixGroup.add(s2);
+    // Connector every 5 steps
+    if (i % 5 === 0) {
+      const p1 = new THREE.Vector3(Math.cos(t) * r, y, Math.sin(t) * r);
+      const p2 = new THREE.Vector3(Math.cos(t + Math.PI) * r, y, Math.sin(t + Math.PI) * r);
+      const pts = [p1, p2];
+      const connGeo = new THREE.BufferGeometry().setFromPoints(pts);
+      const conn = new THREE.Line(connGeo, new THREE.LineBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.35 }));
+      helixGroup.add(conn);
+    }
+  }
+  helixGroup.position.set(-2.5, 0, 0);
+
+  // GLOWING RINGS
+  for (let i = 0; i < 3; i++) {
+    const rGeo = new THREE.TorusGeometry(1.5 + i * 0.6, 0.012, 8, 100);
+    const rMat = new THREE.MeshBasicMaterial({ color: i===0?0x6366f1:i===1?0xa855f7:0x06b6d4, transparent: true, opacity: 0.2 - i*0.05 });
+    const ring3d = new THREE.Mesh(rGeo, rMat);
+    ring3d.rotation.x = Math.PI / (2 + i * 0.5);
+    ring3d.rotation.y = i * 0.8;
+    ring3d.userData.speed = 0.003 + i * 0.002;
+    ring3d.userData.axis = new THREE.Vector3(Math.random(), 1, Math.random()).normalize();
+    scene.add(ring3d);
+  }
+
+  // ICOSAHEDRON wireframe
+  const icoGeo = new THREE.IcosahedronGeometry(1.2, 1);
+  const icoMat = new THREE.MeshBasicMaterial({ color: 0x6366f1, wireframe: true, transparent: true, opacity: 0.12 });
+  const ico = new THREE.Mesh(icoGeo, icoMat);
+  ico.position.set(2.8, 0.5, -1);
+  scene.add(ico);
+
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => {
+    mx = (e.clientX / window.innerWidth - 0.5) * 2;
+    my = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  window.addEventListener('resize', () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+  });
+
+  let t = 0;
+  (function animate() {
+    requestAnimationFrame(animate); t += 0.008;
+    particles.rotation.y = t * 0.06 + mx * 0.12;
+    particles.rotation.x = t * 0.03 + my * 0.08;
+    helixGroup.rotation.y = t * 0.4;
+    ico.rotation.x = t * 0.3; ico.rotation.y = t * 0.2;
+    // Smooth camera parallax
+    camera.position.x += (mx * 1.2 - camera.position.x) * 0.04;
+    camera.position.y += (-my * 0.8 - camera.position.y) * 0.04;
+    camera.lookAt(scene.position);
+    // Rings
+    scene.children.forEach(c => { if (c.userData.speed) c.rotation.z += c.userData.speed; });
+    renderer.render(scene, camera);
+  })();
+})();
+
+/* =============================
+   3D GLOBE (Reach section)
+============================= */
+(function initGlobe() {
+  if (!window.THREE) return;
+  const canvas = document.getElementById('globe-canvas');
+  const w = canvas.parentElement.offsetWidth || 500;
+  const h = canvas.parentElement.offsetHeight || 520;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(w, h);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+  camera.position.z = 5.0; // Pulled back to show the complete, unclipped 3D sphere showcase
+
+  // Add lighting so standard materials on loaded GLB models are visible
+  const ambientLight = new THREE.AmbientLight(0xffffff, 1.4);
+  scene.add(ambientLight);
+  const dirLight = new THREE.DirectionalLight(0xffffff, 2.0);
+  dirLight.position.set(5, 3, 5);
+  scene.add(dirLight);
+
+  // Create a group to rotate all globe elements together
+  const globeGroup = new THREE.Group();
+  scene.add(globeGroup);
+
+  // Load the earth.glb model using GLTFLoader
+  if (window.THREE.GLTFLoader) {
+    const loader = new THREE.GLTFLoader();
+    loader.load('./earth.glb', function(gltf) {
+      const model = gltf.scene;
+      
+      // Calculate model bounds to center and scale perfectly to radius 1.5 (diameter 3.0)
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      
+      const maxDim = Math.max(size.x, size.y, size.z);
+      const targetDiameter = 3.0;
+      
+      const wrapper = new THREE.Group();
+      model.position.set(-center.x, -center.y, -center.z);
+      wrapper.add(model);
+      
+      if (maxDim > 0) {
+        const scale = targetDiameter / maxDim;
+        wrapper.scale.set(scale, scale, scale);
+      }
+      
+      globeGroup.add(wrapper);
+    }, undefined, function(error) {
+      console.error('Error loading earth.glb (falling back to geometric wireframe sphere):', error);
+      addFallbackGlobe();
+    });
+  } else {
+    addFallbackGlobe();
+  }
+
+  function addFallbackGlobe() {
+    // Earth sphere (dark)
+    const earthGeo = new THREE.SphereGeometry(1.5, 64, 64);
+    const earthMat = new THREE.MeshBasicMaterial({ color: 0x050518 });
+    globeGroup.add(new THREE.Mesh(earthGeo, earthMat));
+
+    // Wireframe overlay
+    const wireGeo = new THREE.SphereGeometry(1.52, 36, 36);
+    const wireMat = new THREE.MeshBasicMaterial({ color: 0x6366f1, wireframe: true, transparent: true, opacity: 0.15 });
+    const wireSphere = new THREE.Mesh(wireGeo, wireMat);
+    globeGroup.add(wireSphere);
+
+    // Latitude lines
+    for (let lat = -75; lat <= 75; lat += 15) {
+      const phi = THREE.MathUtils.degToRad(90 - lat);
+      const r = 1.53 * Math.sin(phi);
+      const y = 1.53 * Math.cos(phi);
+      const pts = [];
+      for (let i = 0; i <= 120; i++) {
+        const theta = (i / 120) * Math.PI * 2;
+        pts.push(new THREE.Vector3(r * Math.cos(theta), y, r * Math.sin(theta)));
+      }
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+      globeGroup.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.1 })));
+    }
+  }
+
+  // City dots + pulse rings (rendered on top of earth model/fallback)
+  // Using high-contrast, luminous fluorescent red/crimson so markers are completely visible over all land/cloud textures
+  const markerColor = 0xff0044;
+  const cities = [
+    { lat: 20.3, lon: 85.8, color: markerColor },   // Bhubaneswar
+    { lat: 24.7, lon: 46.7, color: markerColor },    // Riyadh
+    { lat: 37.8, lon: -122.4, color: markerColor },  // San Francisco
+    { lat: 28.6, lon: 77.2, color: markerColor },    // Delhi
+    { lat: 19.1, lon: 72.9, color: markerColor },    // Mumbai
+  ];
+
+  cities.forEach(city => {
+    const phi = THREE.MathUtils.degToRad(90 - city.lat);
+    const theta = THREE.MathUtils.degToRad(city.lon + 180);
+    const x = -1.53 * Math.sin(phi) * Math.cos(theta);
+    const y = 1.53 * Math.cos(phi);
+    const z = 1.53 * Math.sin(phi) * Math.sin(theta);
+    // Increased sphere radius slightly for superior target visibility
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.05, 16, 16),
+      new THREE.MeshBasicMaterial({ color: city.color })
+    );
+    dot.position.set(x, y, z);
+    globeGroup.add(dot);
+    // Halo ring with bold opacity
+    const halo = new THREE.Mesh(
+      new THREE.TorusGeometry(0.14, 0.012, 8, 40),
+      new THREE.MeshBasicMaterial({ color: city.color, transparent: true, opacity: 0.75 })
+    );
+    halo.position.set(x, y, z);
+    halo.lookAt(0, 0, 0);
+    halo.userData.pulse = Math.random() * Math.PI * 2;
+    globeGroup.add(halo);
+  });
+
+  // Atmosphere glow ring (static facing camera)
+  const atmGeo = new THREE.SphereGeometry(1.58, 40, 40);
+  const atmMat = new THREE.MeshBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.04, side: THREE.BackSide });
+  scene.add(new THREE.Mesh(atmGeo, atmMat));
+
+  let isDragging = false, lastX = 0, rotY = 0, velY = 0;
+  canvas.addEventListener('mousedown', e => { isDragging = true; lastX = e.clientX; });
+  window.addEventListener('mouseup', () => isDragging = false);
+  window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    velY = (e.clientX - lastX) * 0.008; rotY += velY; lastX = e.clientX;
+  });
+
+  let autoT = 0;
+  (function animGlobe() {
+    requestAnimationFrame(animGlobe); autoT += 0.005;
+    if (!isDragging) { velY *= 0.95; rotY += velY; rotY += 0.003; }
+    globeGroup.rotation.y = rotY;
+    globeGroup.traverse(c => {
+      if (c.userData && c.userData.pulse !== undefined) {
+        c.userData.pulse += 0.04;
+        c.material.opacity = 0.3 + 0.3 * Math.sin(c.userData.pulse);
+        const s = 1 + 0.3 * Math.sin(c.userData.pulse * 0.7);
+        c.scale.set(s, s, s);
+      }
+    });
+    renderer.render(scene, camera);
+  })();
+})();
+
+/* =============================
+   3D FEATURES CANVAS — Floating Cubes
+============================= */
+(function initFeatures() {
+  if (!window.THREE) return;
+  const canvas = document.getElementById('features-canvas');
+  const w = canvas.parentElement.offsetWidth || 800;
+  const h = 420;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(w, h);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, w / h, 0.1, 100);
+  camera.position.z = 7;
+
+  const colors = [0x6366f1, 0xa855f7, 0x06b6d4, 0x10b981, 0xf59e0b, 0xef4444];
+  const cubes = [];
+
+  for (let i = 0; i < 18; i++) {
+    const size = 0.25 + Math.random() * 0.5;
+    const geo = Math.random() > 0.5
+      ? new THREE.BoxGeometry(size, size, size)
+      : new THREE.OctahedronGeometry(size * 0.7);
+    const mat = new THREE.MeshBasicMaterial({
+      color: colors[i % colors.length],
+      wireframe: Math.random() > 0.4,
+      transparent: true, opacity: 0.5 + Math.random() * 0.4
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set((Math.random() - 0.5) * 12, (Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4);
+    mesh.userData = {
+      vx: (Math.random() - 0.5) * 0.008,
+      vy: (Math.random() - 0.5) * 0.006,
+      rx: (Math.random() - 0.5) * 0.025,
+      ry: (Math.random() - 0.5) * 0.02,
+    };
+    scene.add(mesh); cubes.push(mesh);
+  }
+
+  // Connecting lines between nearby cubes
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.15 });
+  for (let i = 0; i < 10; i++) {
+    const a = cubes[Math.floor(Math.random() * cubes.length)];
+    const b = cubes[Math.floor(Math.random() * cubes.length)];
+    const lineGeo = new THREE.BufferGeometry().setFromPoints([a.position, b.position]);
+    scene.add(new THREE.Line(lineGeo, lineMat));
+  }
+
+  let mx2 = 0;
+  document.addEventListener('mousemove', e => { mx2 = (e.clientX / window.innerWidth - 0.5) * 2; });
+
+  (function animFeatures() {
+    requestAnimationFrame(animFeatures);
+    cubes.forEach(c => {
+      c.position.x += c.userData.vx;
+      c.position.y += c.userData.vy;
+      c.rotation.x += c.userData.rx;
+      c.rotation.y += c.userData.ry;
+      if (Math.abs(c.position.x) > 6.5) c.userData.vx *= -1;
+      if (Math.abs(c.position.y) > 2.5) c.userData.vy *= -1;
+    });
+    scene.rotation.y = mx2 * 0.15;
+    renderer.render(scene, camera);
+  })();
+})();
+
+/* =============================
+   3D CTA CANVAS — Vortex
+============================= */
+(function initCTA() {
+  if (!window.THREE) return;
+  const canvas = document.getElementById('cta-canvas');
+  const w = canvas.parentElement.offsetWidth || 1200;
+  const h = canvas.parentElement.offsetHeight || 600;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(w, h);
+  canvas.style.position = 'absolute'; canvas.style.inset = '0'; canvas.style.width = '100%'; canvas.style.height = '100%';
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, w / h, 0.1, 100);
+  camera.position.z = 5;
+
+  const vortexN = 3000;
+  const vPos = new Float32Array(vortexN * 3);
+  const vCol = new Float32Array(vortexN * 3);
+  for (let i = 0; i < vortexN; i++) {
+    const t = (i / vortexN) * Math.PI * 20;
+    const r = 0.5 + (i / vortexN) * 4;
+    vPos[i*3]   = r * Math.cos(t) + (Math.random() - 0.5) * 0.3;
+    vPos[i*3+1] = (Math.random() - 0.5) * 4;
+    vPos[i*3+2] = r * Math.sin(t) + (Math.random() - 0.5) * 0.3;
+    const c = i / vortexN;
+    vCol[i*3]   = 0.392 + c * 0.27; // R
+    vCol[i*3+1] = 0.4 * (1 - c);    // G
+    vCol[i*3+2] = 0.945 - c * 0.1;  // B
+  }
+  const vGeo = new THREE.BufferGeometry();
+  vGeo.setAttribute('position', new THREE.BufferAttribute(vPos, 3));
+  vGeo.setAttribute('color',    new THREE.BufferAttribute(vCol, 3));
+  const vMat = new THREE.PointsMaterial({ size: 0.025, vertexColors: true, transparent: true, opacity: 0.6 });
+  const vortex = new THREE.Points(vGeo, vMat);
+  scene.add(vortex);
+
+  (function animCTA() {
+    requestAnimationFrame(animCTA);
+    vortex.rotation.y += 0.004; vortex.rotation.x += 0.001;
+    renderer.render(scene, camera);
+  })();
+})();
+
+/* =============================
+   GSAP SCROLL ANIMATIONS
+============================= */
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Fade up .gsap-fade elements that aren't custom staggered
+  const fadeElements = Array.from(document.querySelectorAll('.gsap-fade')).filter(el => {
+    return !el.classList.contains('service-tile') &&
+           !el.classList.contains('course-card') &&
+           !el.classList.contains('feat-card') &&
+           !el.classList.contains('trust-card');
+  });
+
+  fadeElements.forEach((el, i) => {
+    gsap.fromTo(el,
+      { opacity: 0, y: 50 },
+      {
+        opacity: 1, y: 0, duration: 0.9,
+        ease: 'power3.out',
+        delay: (i % 4) * 0.08,
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+      }
+    );
+  });
+
+  // Counter animation
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    gsap.fromTo({ val: 0 }, { val: target },
+      {
+        duration: 2, ease: 'power2.out',
+        onUpdate: function() { el.textContent = Math.round(this.targets()[0].val) + suffix; },
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+      }
+    );
+  });
+
+  // Service tiles stagger
+  gsap.fromTo('.service-tile',
+    { opacity: 0, y: 60, scale: 0.97 },
+    {
+      opacity: 1, y: 0, scale: 1, duration: 0.8, stagger: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: '.services-grid', start: 'top 80%' }
+    }
+  );
+
+  // Course cards stagger
+  gsap.fromTo('.course-card',
+    { opacity: 0, y: 50, rotateX: 8 },
+    {
+      opacity: 1, y: 0, rotateX: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out',
+      scrollTrigger: { trigger: '.courses-scroll', start: 'top 80%' }
+    }
+  );
+
+  // Feat cards stagger
+  gsap.fromTo('.feat-card',
+    { opacity: 0, y: 40 },
+    {
+      opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power2.out',
+      scrollTrigger: { trigger: '.features-grid', start: 'top 82%' }
+    }
+  );
+
+  // Trust cards
+  gsap.fromTo('.trust-card',
+    { opacity: 0, x: -30 },
+    {
+      opacity: 1, x: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out',
+      scrollTrigger: { trigger: '.trust-grid', start: 'top 82%' }
+    }
+  );
+
+  // Parallax on hero title
+  gsap.to('.hero-inner', {
+    y: -80, ease: 'none',
+    scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1.5 }
+  });
+}
+
+/* =============================
+   FALLBACK: CSS scroll reveal (if GSAP unavailable)
+============================= */
+if (!window.gsap) {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.gsap-fade').forEach(el => {
+    el.style.transform = 'translateY(40px)';
+    obs.observe(el);
+  });
+}
+</script>
+</body>
+</html>
